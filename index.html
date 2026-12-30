@@ -1608,12 +1608,21 @@
 
             let displayPrice = parseFloat(raw.display_price);
             if (isNaN(displayPrice) || displayPrice <= 0) {
-                const cny = parseFloat(raw.price);
+                const cny = parseFloat(raw.price || raw['价格']);
                 displayPrice = !isNaN(cny) ? cny / 6.16 : 0;
             }
 
-            const catInfo = mapCategory(raw.category);
-            const link = String(raw.link || '').trim();
+            const catInfo = mapCategory(raw.category || raw['类别']);
+            const rawLink = raw.link || raw['链接'] || raw['商品链接'] || '';
+            let link = String(rawLink).trim();
+            if (
+                link === '未找到' ||
+                link === '#N/A' ||
+                link === 'N/A' ||
+                !link.startsWith('http')
+            ) {
+                link = '';
+            }
             const image = String(raw.image || '').trim();
 
             return {
@@ -1622,7 +1631,7 @@
                 displayPrice,
                 category: catInfo.primary,
                 categoryGroups: catInfo.groups,
-                rawCategory: String(raw.category || '').trim(),
+                rawCategory: String(raw.category || raw['类别'] || '').trim(),
                 link,
                 image,
                 searchText: `${displayName} ${rawName}`.toLowerCase()
@@ -1819,7 +1828,9 @@
 
         async function loadProducts() {
             try {
-                const response = await fetch(API_URL);
+                const response = await fetch(`${API_URL}?t=${Date.now()}`, {
+                    cache: 'no-store'
+                });
                 if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
                 const data = await response.json();
 
@@ -1831,7 +1842,7 @@
 
                 allProducts = data
                     .map(normalizeProduct)
-                    .filter(p => p.displayName && p.link);
+                    .filter(p => p.displayName && p.link && p.link.startsWith('http'));
 
                 allProducts.reverse();
 
