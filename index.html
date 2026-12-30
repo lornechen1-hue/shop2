@@ -12,11 +12,23 @@
   <header class="top-nav">
     <div class="nav-left">
       <div class="logo">qcgallery <span>Finds</span></div>
-      <div class="online-badge"><span class="dot"></span><span data-i18n="online">Online</span> <span class="num" id="onlineCount">128</span></div>
+      <div class="online-badge">
+        <span class="dot"></span>
+        <span data-i18n="online">Online</span> <span class="num" id="onlineCount">128</span>
+      </div>
     </div>
     <div class="nav-right">
-      <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
-        <option value="en">English</option><option value="zh">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="pt">Português</option><option value="ja">日本語</option><option value="hi">हिन्दी</option>
+      <select class="lang-select" id="langSelect">
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="ar">العربية</option>
+        <option value="ru">Русский</option>
+        <option value="pt">Português</option>
+        <option value="ja">日本語</option>
+        <option value="hi">हिन्दी</option>
       </select>
       <a href="https://discord.gg/9fmCXK4gXy" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
       <a href="#" target="_blank" title="TikTok" id="tiktokLink"><i class="fab fa-tiktok"></i></a>
@@ -27,19 +39,32 @@
 
   <div class="banner">
     <div class="banner-left">
-      <div class="banner-title"><span data-i18n="bannerTitle1">Register to get</span> <span class="highlight">$450</span> <span data-i18n="bannerTitle2">Coupons</span></div>
+      <div class="banner-title">
+        <span data-i18n="bannerTitle1">Register to get</span>
+        <span class="highlight">$450</span>
+        <span data-i18n="bannerTitle2">Coupons</span>
+      </div>
       <div class="banner-sub" data-i18n="bannerSub">New user exclusive · Limited time · Sitewide</div>
     </div>
     <div class="banner-codes">
-      <span class="code-badge">🎟️ <strong id="bannerCoupon1">troy15</strong> &nbsp; <span id="bannerDiscount1">$15 off</span><button class="copy-btn" data-copy="troy15" title="Copy code"><i class="far fa-copy"></i></button></span>
-      <span class="code-badge">🎟️ <strong id="bannerCoupon2">Troy20</strong> &nbsp; <span id="bannerDiscount2">20% off</span><button class="copy-btn" data-copy="Troy20" title="Copy code"><i class="far fa-copy"></i></button></span>
+      <span class="code-badge">
+        🎟️ <strong id="bannerCoupon1">troy15</strong> &nbsp; <span id="bannerDiscount1">$15 off</span>
+        <button class="copy-btn" data-copy="troy15" title="Copy code"><i class="far fa-copy"></i></button>
+      </span>
+      <span class="code-badge">
+        🎟️ <strong id="bannerCoupon2">Troy20</strong> &nbsp; <span id="bannerDiscount2">20% off</span>
+        <button class="copy-btn" data-copy="Troy20" title="Copy code"><i class="far fa-copy"></i></button>
+      </span>
     </div>
   </div>
 
   <div class="search-wrapper">
     <div class="search-row">
       <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search product names..." />
-      <button type="button" class="request-inline-btn" id="openRequestModalBtn"><i class="far fa-paper-plane"></i><span data-i18n="requestInline">Can't find it? Request an item</span></button>
+      <button type="button" class="request-inline-btn" id="openRequestModalBtn">
+        <i class="far fa-paper-plane"></i>
+        <span data-i18n="requestInline">Can't find it? Request an item</span>
+      </button>
     </div>
   </div>
 
@@ -85,14 +110,20 @@
   <div class="product-grid" id="productGrid">
     <div class="loading-message" data-i18n="loading">⏳ Loading products...</div>
   </div>
+
   <div class="pagination" id="pagination"></div>
 </div>
 
-<a href="#" target="_blank" class="fixed-signup-btn js-signup-link"><i class="fas fa-gift"></i><span data-i18n="signupFixed">🎁 Sign Up Bonus</span></a>
-<button id="backToTopBtn" class="back-to-top" title="Back to top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+<a href="#" target="_blank" class="fixed-signup-btn js-signup-link">
+  <i class="fas fa-gift"></i>
+  <span data-i18n="signupFixed">🎁 Sign Up Bonus</span>
+</a>
 
-<!-- 注意：这里不再默认写死 active，由 app.js 加载后自动弹出，避免脚本异常时锁死页面 -->
-<div class="modal-overlay" id="signupPromptModal">
+<button id="backToTopBtn" class="back-to-top" title="Back to top" aria-label="Back to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<div class="modal-overlay active" id="signupPromptModal">
   <div class="modal-card">
     <button class="close-btn" id="closeSignupModalBtn" aria-label="Close"><i class="fas fa-times"></i></button>
     <div class="modal-title" data-i18n="signupModalTitle">🎁 Register & Get $450 Coupons</div>
@@ -122,7 +153,11 @@
       <textarea id="requestQuery" rows="3" required placeholder="Product name, brand, or link..."></textarea>
       <div class="request-contact-row">
         <select id="requestContactType" aria-label="Contact method">
-          <option value="email">Email</option><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="discord">Discord</option><option value="wechat">WeChat</option>
+          <option value="email">Email</option>
+          <option value="whatsapp">WhatsApp</option>
+          <option value="instagram">Instagram</option>
+          <option value="discord">Discord</option>
+          <option value="wechat">WeChat</option>
         </select>
         <input type="text" id="requestContactValue" required placeholder="Your email / ID..." />
       </div>
@@ -133,6 +168,1232 @@
 </div>
 
 <div class="qcg-toast" id="qcgToast" role="status" aria-live="polite"></div>
-<script src="/app.js" defer></script>
+
+<script>
+const translations = {
+  en: {
+    online: "Online", buyingGuide: "Buying Guide",
+    bannerTitle1: "Register to get", bannerTitle2: "Coupons",
+    bannerSub: "New user exclusive · Limited time · Sitewide",
+    searchPlaceholder: "🔍 Search product names...",
+    priceRange: "Price Range ($)", btnFilter: "Filter", btnReset: "Reset",
+    catAll: "ALL", catShoes: "SHOES", catBoots: "BOOTS", catShorts: "SHORTS", catPants: "PANTS",
+    catShirts: "SHIRTS", catTshirt: "T-SHIRTS", catLongSleeve: "LONG SLEEVE", catSweater: "SWEATERS",
+    catHoodies: "HOODIES", catJackets: "JACKETS", catDownJacket: "DOWN JACKETS",
+    catAccessories: "ACCESSORIES", catBackpack: "BACKPACKS", catHat: "HATS", catOther: "OTHER",
+    loading: "⏳ Loading products...", noResult: "😕 No matching products found",
+    errorLoad: "❌ Load failed, please check network", buyBtn: "Buy Now",
+    chooseAgent: "Select Agent to Buy", agentSubtitle: "Choose your preferred purchasing platform",
+    alertGuide: "📖 Buying Guide link pending configuration.",
+    alertTiktok: "📱 TikTok link pending configuration.",
+    prevPage: "Prev", nextPage: "Next",
+    pageInfo: "Page {page} of {total} · {count} items",
+    signupNav: "Sign Up",
+    signupModalTitle: "🎁 Register & Get $450 Coupons",
+    signupModalSub: "New user exclusive bonus on KakoBuy. Register via our partner link to unlock coupons and shipping discounts.",
+    signupModalBtn: "Sign Up on KakoBuy",
+    signupModalDecline: "No thanks, continue browsing",
+    signupFixed: "🎁 Sign Up Bonus",
+    styleEditLabel: "STYLE EDIT · AESTHETICS", sortHint: "Most liked items ranked first",
+    styleAll: "All Vibes", styleTrending: "🔥 Trending Now",
+    requestInline: "Can't find it? Request an item",
+    noResultFor: 'No matches for "{kw}"',
+    emptySub: "Tell us what you're looking for and we'll notify you as soon as it's listed.",
+    requestThisItem: "Request This Item",
+    requestModalTitle: "Can't find a product?",
+    requestModalSub: "Tell us what you're looking for. We'll notify you once it's listed.",
+    requestQueryPlaceholder: "Product name, brand, or link...",
+    requestContactPlaceholder: "Your email / WhatsApp / IG / Discord...",
+    requestSubmitBtn: "Submit Request",
+    requestSuccess: "✅ Request received! We'll notify you once it's listed.",
+    requestError: "❌ Submit failed, please try again.",
+    likeSaved: "❤️ Liked! Popular items move up.", likeRemoved: "Like removed"
+  },
+  zh: {
+    online: "在线", buyingGuide: "购买指南",
+    bannerTitle1: "注册立享", bannerTitle2: "优惠券",
+    bannerSub: "新用户专享 · 限时福利 · 全站通用",
+    searchPlaceholder: "🔍 搜索商品名称...",
+    priceRange: "价格范围 ($)", btnFilter: "筛选", btnReset: "重置",
+    catAll: "全部", catShoes: "鞋子", catBoots: "靴子", catShorts: "短裤", catPants: "长裤",
+    catShirts: "衬衫", catTshirt: "T恤", catLongSleeve: "长袖T恤", catSweater: "毛衣",
+    catHoodies: "卫衣", catJackets: "夹克", catDownJacket: "羽绒服",
+    catAccessories: "配饰", catBackpack: "背包", catHat: "帽子", catOther: "其他",
+    loading: "⏳ 加载商品中...", noResult: "😕 没有找到匹配的商品",
+    errorLoad: "❌ 加载失败，请检查网络", buyBtn: "立即购买",
+    chooseAgent: "选择购买平台", agentSubtitle: "请选择您偏好的代购平台进行购买",
+    alertGuide: "📖 购买指南链接待配置。", alertTiktok: "📱 TikTok 链接待配置。",
+    prevPage: "上一页", nextPage: "下一页",
+    pageInfo: "第 {page} / {total} 页 · 共 {count} 件商品",
+    signupNav: "注册领券",
+    signupModalTitle: "🎁 注册立领 $450 优惠券",
+    signupModalSub: "KakoBuy 新用户专属福利，通过联盟链接注册即可解锁优惠券与运费折扣。",
+    signupModalBtn: "立即前往 KakoBuy 注册",
+    signupModalDecline: "暂不注册，继续浏览",
+    signupFixed: "🎁 注册领 $450",
+    styleEditLabel: "STYLE EDIT · 风格企划", sortHint: "喜欢数多的商品自动排前",
+    styleAll: "全部风格", styleTrending: "🔥 欧美热门",
+    requestInline: "找不到商品？求购登记",
+    noResultFor: '没有找到 “{kw}” 的匹配商品',
+    emptySub: "告诉我们你想要什么，上架后第一时间通知你。",
+    requestThisItem: "求购这个商品",
+    requestModalTitle: "找不到想要的商品？",
+    requestModalSub: "写下商品名称、品牌或链接，并留下联系方式，上架后我们会通知你。",
+    requestQueryPlaceholder: "商品名称、品牌或链接...",
+    requestContactPlaceholder: "你的邮箱 / WhatsApp / IG / Discord...",
+    requestSubmitBtn: "提交求购",
+    requestSuccess: "✅ 已收到求购需求！上架后会第一时间通知你。",
+    requestError: "❌ 提交失败，请稍后重试。",
+    likeSaved: "❤️ 已喜欢！高赞商品会自动排前。", likeRemoved: "已取消喜欢"
+  },
+  es: {
+    online: "En línea", buyingGuide: "Guía de compra",
+    bannerTitle1: "Regístrate y obtén", bannerTitle2: "Cupones",
+    bannerSub: "Exclusivo nuevos usuarios · Tiempo limitado · Toda la tienda",
+    searchPlaceholder: "🔍 Buscar productos...",
+    priceRange: "Rango de precio ($)", btnFilter: "Filtrar", btnReset: "Reiniciar",
+    catAll: "TODO", catShoes: "ZAPATOS", catBoots: "BOTAS", catShorts: "SHORTS", catPants: "PANTALONES",
+    catShirts: "CAMISAS", catTshirt: "CAMISETAS", catLongSleeve: "MANGA LARGA", catSweater: "SUÉTERES",
+    catHoodies: "SUDADERAS", catJackets: "CHAQUETAS", catDownJacket: "ABRIGOS",
+    catAccessories: "ACCESORIOS", catBackpack: "MOCHILAS", catHat: "SOMBREROS", catOther: "OTROS",
+    loading: "⏳ Cargando productos...", noResult: "😕 Sin resultados",
+    errorLoad: "❌ Error de carga", buyBtn: "Comprar ahora",
+    chooseAgent: "Elegir agente", agentSubtitle: "Selecciona tu plataforma",
+    alertGuide: "📖 Enlace pendiente.", alertTiktok: "📱 TikTok pendiente.",
+    prevPage: "Anterior", nextPage: "Siguiente",
+    pageInfo: "Página {page} de {total} · {count} artículos",
+    signupNav: "Registrarse", signupModalTitle: "🎁 Regístrate y obtén $450",
+    signupModalSub: "Bono exclusivo KakoBuy.", signupModalBtn: "Registrarse en KakoBuy",
+    signupModalDecline: "No gracias", signupFixed: "🎁 Bono de registro",
+    styleEditLabel: "STYLE EDIT · ESTILOS", sortHint: "Más gustados primero",
+    styleAll: "Todos", styleTrending: "🔥 Tendencias",
+    requestInline: "¿No lo encuentras? Pedir artículo", noResultFor: 'Sin resultados para "{kw}"',
+    emptySub: "Dinos qué buscas y te avisaremos.", requestThisItem: "Pedir este artículo",
+    requestModalTitle: "¿No encuentras un producto?", requestModalSub: "Dinos qué buscas.",
+    requestQueryPlaceholder: "Nombre, marca o enlace...", requestContactPlaceholder: "Tu email / WhatsApp...",
+    requestSubmitBtn: "Enviar solicitud", requestSuccess: "✅ ¡Solicitud recibida!",
+    requestError: "❌ Error al enviar.", likeSaved: "❤️ ¡Te gusta!", likeRemoved: "Me gusta eliminado"
+  },
+  fr: {
+    online: "En ligne", buyingGuide: "Guide d'achat",
+    bannerTitle1: "Inscrivez-vous pour", bannerTitle2: "Coupons",
+    bannerSub: "Nouveaux utilisateurs · Durée limitée · Toute la boutique",
+    searchPlaceholder: "🔍 Rechercher des produits...",
+    priceRange: "Fourchette de prix ($)", btnFilter: "Filtrer", btnReset: "Réinitialiser",
+    catAll: "TOUT", catShoes: "CHAUSSURES", catBoots: "BOTTES", catShorts: "SHORTS", catPants: "PANTALONS",
+    catShirts: "CHEMISES", catTshirt: "T-SHIRTS", catLongSleeve: "MANCHES LONGUES", catSweater: "PULLS",
+    catHoodies: "HOODIES", catJackets: "VESTES", catDownJacket: "DOUDOUNES",
+    catAccessories: "ACCESSOIRES", catBackpack: "SACS À DOS", catHat: "CHAPEAUX", catOther: "AUTRES",
+    loading: "⏳ Chargement...", noResult: "😕 Aucun produit",
+    errorLoad: "❌ Échec du chargement", buyBtn: "Acheter maintenant",
+    chooseAgent: "Choisir un agent", agentSubtitle: "Sélectionnez votre plateforme",
+    alertGuide: "📖 Lien en attente.", alertTiktok: "📱 Lien TikTok en attente.",
+    prevPage: "Précédent", nextPage: "Suivant",
+    pageInfo: "Page {page} sur {total} · {count} articles",
+    signupNav: "S'inscrire", signupModalTitle: "🎁 Inscrivez-vous et recevez 450 $",
+    signupModalSub: "Bonus exclusif KakoBuy.", signupModalBtn: "S'inscrire sur KakoBuy",
+    signupModalDecline: "Non merci", signupFixed: "🎁 Bonus d'inscription",
+    styleEditLabel: "STYLE EDIT · ESTHÉTIQUES", sortHint: "Les plus aimés en premier",
+    styleAll: "Tous les styles", styleTrending: "🔥 Tendances",
+    requestInline: "Introuvable ? Demander un article", noResultFor: 'Aucun résultat pour « {kw} »',
+    emptySub: "Dites-nous ce que vous cherchez.", requestThisItem: "Demander cet article",
+    requestModalTitle: "Vous ne trouvez pas un produit ?", requestModalSub: "Dites-nous ce que vous cherchez.",
+    requestQueryPlaceholder: "Nom du produit, marque ou lien...", requestContactPlaceholder: "Votre email / WhatsApp...",
+    requestSubmitBtn: "Envoyer la demande", requestSuccess: "✅ Demande reçue !",
+    requestError: "❌ Échec de l'envoi.", likeSaved: "❤️ Aimé !", likeRemoved: "J'aime retiré"
+  },
+  de: {
+    online: "Online", buyingGuide: "Kaufratgeber",
+    bannerTitle1: "Registrieren &", bannerTitle2: "Gutscheine sichern",
+    bannerSub: "Nur für Neukunden · Zeitlich begrenzt · Shopweit",
+    searchPlaceholder: "🔍 Produkte suchen...",
+    priceRange: "Preisbereich ($)", btnFilter: "Filtern", btnReset: "Zurücksetzen",
+    catAll: "ALLE", catShoes: "SCHUHE", catBoots: "STIEFEL", catShorts: "SHORTS", catPants: "HOSEN",
+    catShirts: "HEMDEN", catTshirt: "T-SHIRTS", catLongSleeve: "LANGARM", catSweater: "PULLOVER",
+    catHoodies: "HOODIES", catJackets: "JACKEN", catDownJacket: "DAUNENJACKEN",
+    catAccessories: "ACCESSOIRES", catBackpack: "RUCKSÄCKE", catHat: "HÜTE", catOther: "ANDERE",
+    loading: "⏳ Produkte werden geladen...", noResult: "😕 Keine passenden Produkte",
+    errorLoad: "❌ Laden fehlgeschlagen", buyBtn: "Jetzt kaufen",
+    chooseAgent: "Einkaufsagent wählen", agentSubtitle: "Wählen Sie Ihre Plattform",
+    alertGuide: "📖 Link ausstehend.", alertTiktok: "📱 TikTok-Link ausstehend.",
+    prevPage: "Zurück", nextPage: "Weiter",
+    pageInfo: "Seite {page} von {total} · {count} Artikel",
+    signupNav: "Anmelden", signupModalTitle: "🎁 Registrieren & 450 $ Gutscheine",
+    signupModalSub: "Exklusiver KakoBuy-Bonus.", signupModalBtn: "Auf KakoBuy registrieren",
+    signupModalDecline: "Nein danke", signupFixed: "🎁 Anmeldebonus",
+    styleEditLabel: "STYLE EDIT · ÄSTHETIK", sortHint: "Beliebteste zuerst",
+    styleAll: "Alle Styles", styleTrending: "🔥 Im Trend",
+    requestInline: "Nicht gefunden? Artikel anfragen", noResultFor: 'Keine Treffer für „{kw}“',
+    emptySub: "Sag uns, was du suchst.", requestThisItem: "Diesen Artikel anfragen",
+    requestModalTitle: "Produkt nicht gefunden?", requestModalSub: "Sag uns, was du suchst.",
+    requestQueryPlaceholder: "Produktname, Marke oder Link...", requestContactPlaceholder: "Deine E-Mail / WhatsApp...",
+    requestSubmitBtn: "Anfrage senden", requestSuccess: "✅ Anfrage erhalten!",
+    requestError: "❌ Senden fehlgeschlagen.", likeSaved: "❤️ Geliked!", likeRemoved: "Like entfernt"
+  },
+  ar: {
+    online: "متصل", buyingGuide: "دليل الشراء",
+    bannerTitle1: "سجل واحصل على", bannerTitle2: "قسائم",
+    bannerSub: "حصري للمستخدمين الجدد · وقت محدود · لكل المتجر",
+    searchPlaceholder: "🔍 ابحث عن المنتجات...",
+    priceRange: "نطاق السعر ($)", btnFilter: "تصفية", btnReset: "إعادة تعيين",
+    catAll: "الكل", catShoes: "أحذية", catBoots: "أحذية طويلة", catShorts: "شورتات", catPants: "بناطيل",
+    catShirts: "قمصان", catTshirt: "تيشيرتات", catLongSleeve: "أكمام طويلة", catSweater: "كنزات",
+    catHoodies: "هوديز", catJackets: "سترات", catDownJacket: "سترات مبطنة",
+    catAccessories: "إكسسوارات", catBackpack: "حقائب ظهر", catHat: "قبعات", catOther: "أخرى",
+    loading: "⏳ جاري تحميل المنتجات...", noResult: "😕 لا توجد منتجات مطابقة",
+    errorLoad: "❌ فشل التحميل", buyBtn: "اشترِ الآن",
+    chooseAgent: "اختر وكيل الشراء", agentSubtitle: "اختر منصة الشراء",
+    alertGuide: "📖 رابط دليل الشراء قيد الإعداد.", alertTiktok: "📱 رابط TikTok قيد الإعداد.",
+    prevPage: "السابق", nextPage: "التالي",
+    pageInfo: "صفحة {page} من {total} · {count} عناصر",
+    signupNav: "التسجيل", signupModalTitle: "🎁 سجل واحصل على قسائم بقيمة 450$",
+    signupModalSub: "مكافأة حصرية للمستخدمين الجدد على KakoBuy.", signupModalBtn: "سجل في KakoBuy",
+    signupModalDecline: "لا شكراً، متابعة التصفح", signupFixed: "🎁 مكافأة التسجيل",
+    styleEditLabel: "STYLE EDIT · الأنماط", sortHint: "الأكثر إعجاباً أولاً",
+    styleAll: "كل الأنماط", styleTrending: "🔥 الرائج",
+    requestInline: "لم تجده؟ اطلب منتجاً", noResultFor: 'لا نتائج لـ "{kw}"',
+    emptySub: "أخبرنا بما تبحث عنه.", requestThisItem: "اطلب هذا المنتج",
+    requestModalTitle: "لم تجد منتجاً؟", requestModalSub: "أخبرنا بما تبحث عنه.",
+    requestQueryPlaceholder: "اسم المنتج، الماركة أو الرابط...", requestContactPlaceholder: "بريدك / واتساب...",
+    requestSubmitBtn: "إرسال الطلب", requestSuccess: "✅ تم استلام طلبك!",
+    requestError: "❌ فشل الإرسال.", likeSaved: "❤️ تم الإعجاب!", likeRemoved: "تم إلغاء الإعجاب"
+  },
+  ru: {
+    online: "Онлайн", buyingGuide: "Руководство по покупке",
+    bannerTitle1: "Зарегистрируйтесь и получите", bannerTitle2: "Купоны",
+    bannerSub: "Только для новых пользователей · Ограниченное время · Весь магазин",
+    searchPlaceholder: "🔍 Поиск товаров...",
+    priceRange: "Диапазон цен ($)", btnFilter: "Фильтр", btnReset: "Сброс",
+    catAll: "ВСЕ", catShoes: "ОБУВЬ", catBoots: "БОТИНКИ", catShorts: "ШОРТЫ", catPants: "БРЮКИ",
+    catShirts: "РУБАШКИ", catTshirt: "ФУТБОЛКИ", catLongSleeve: "ЛОНГСЛИВЫ", catSweater: "СВИТЕРЫ",
+    catHoodies: "ХУДИ", catJackets: "КУРТКИ", catDownJacket: "ПУХОВИКИ",
+    catAccessories: "АКСЕССУАРЫ", catBackpack: "РЮКЗАКИ", catHat: "ГОЛОВНЫЕ УБОРЫ", catOther: "ДРУГОЕ",
+    loading: "⏳ Загрузка товаров...", noResult: "😕 Товары не найдены",
+    errorLoad: "❌ Ошибка загрузки", buyBtn: "Купить сейчас",
+    chooseAgent: "Выбрать агента", agentSubtitle: "Выберите платформу",
+    alertGuide: "📖 Ссылка не настроена.", alertTiktok: "📱 TikTok не настроен.",
+    prevPage: "Назад", nextPage: "Вперед",
+    pageInfo: "Страница {page} из {total} · {count} товаров",
+    signupNav: "Регистрация", signupModalTitle: "🎁 Зарегистрируйтесь и получите купоны на $450",
+    signupModalSub: "Эксклюзивный бонус KakoBuy.", signupModalBtn: "Зарегистрироваться в KakoBuy",
+    signupModalDecline: "Нет, спасибо", signupFixed: "🎁 Бонус за регистрацию",
+    styleEditLabel: "STYLE EDIT · СТИЛИ", sortHint: "Сначала самые популярные",
+    styleAll: "Все стили", styleTrending: "🔥 В тренде",
+    requestInline: "Не нашли? Запросить товар", noResultFor: 'Нет совпадений по "{kw}"',
+    emptySub: "Напишите, что ищете.", requestThisItem: "Запросить этот товар",
+    requestModalTitle: "Не нашли товар?", requestModalSub: "Напишите, что ищете.",
+    requestQueryPlaceholder: "Название, бренд или ссылка...", requestContactPlaceholder: "Email / WhatsApp...",
+    requestSubmitBtn: "Отправить запрос", requestSuccess: "✅ Запрос получен!",
+    requestError: "❌ Ошибка отправки.", likeSaved: "❤️ Нравится!", likeRemoved: "Лайк убран"
+  },
+  pt: {
+    online: "Online", buyingGuide: "Guia de compra",
+    bannerTitle1: "Cadastre-se e ganhe", bannerTitle2: "Cupons",
+    bannerSub: "Exclusivo para novos usuários · Tempo limitado · Toda a loja",
+    searchPlaceholder: "🔍 Pesquisar produtos...",
+    priceRange: "Faixa de preço ($)", btnFilter: "Filtrar", btnReset: "Redefinir",
+    catAll: "TODOS", catShoes: "SAPATOS", catBoots: "BOTAS", catShorts: "SHORTS", catPants: "CALÇAS",
+    catShirts: "CAMISAS", catTshirt: "CAMISETAS", catLongSleeve: "MANGA LONGA", catSweater: "SUÉTERES",
+    catHoodies: "MOELTONS", catJackets: "JAQUETAS", catDownJacket: "CASACOS",
+    catAccessories: "ACESSÓRIOS", catBackpack: "MOCHILAS", catHat: "CHAPÉUS", catOther: "OUTROS",
+    loading: "⏳ Carregando produtos...", noResult: "😕 Nenhum produto encontrado",
+    errorLoad: "❌ Falha no carregamento", buyBtn: "Comprar agora",
+    chooseAgent: "Escolher agente", agentSubtitle: "Escolha sua plataforma",
+    alertGuide: "📖 Link pendente.", alertTiktok: "📱 Link TikTok pendente.",
+    prevPage: "Anterior", nextPage: "Próximo",
+    pageInfo: "Página {page} de {total} · {count} itens",
+    signupNav: "Cadastrar", signupModalTitle: "🎁 Cadastre-se e ganhe $450 em cupons",
+    signupModalSub: "Bônus exclusivo KakoBuy.", signupModalBtn: "Cadastrar na KakoBuy",
+    signupModalDecline: "Não obrigado", signupFixed: "🎁 Bônus de cadastro",
+    styleEditLabel: "STYLE EDIT · ESTILOS", sortHint: "Mais curtidos primeiro",
+    styleAll: "Todos", styleTrending: "🔥 Em alta",
+    requestInline: "Não achou? Pedir item", noResultFor: 'Sem resultados para "{kw}"',
+    emptySub: "Diga o que procura.", requestThisItem: "Pedir este item",
+    requestModalTitle: "Não encontrou um produto?", requestModalSub: "Diga o que procura.",
+    requestQueryPlaceholder: "Nome, marca ou link...", requestContactPlaceholder: "Email / WhatsApp...",
+    requestSubmitBtn: "Enviar pedido", requestSuccess: "✅ Pedido recebido!",
+    requestError: "❌ Falha ao enviar.", likeSaved: "❤️ Curtido!", likeRemoved: "Curtida removida"
+  },
+  ja: {
+    online: "オンライン", buyingGuide: "購入ガイド",
+    bannerTitle1: "登録して", bannerTitle2: "クーポン獲得",
+    bannerSub: "新規ユーザー限定 · 期間限定 · 全商品対象",
+    searchPlaceholder: "🔍 商品名を検索...",
+    priceRange: "価格帯 ($)", btnFilter: "絞り込み", btnReset: "リセット",
+    catAll: "すべて", catShoes: "シューズ", catBoots: "ブーツ", catShorts: "ショートパンツ", catPants: "パンツ",
+    catShirts: "シャツ", catTshirt: "Tシャツ", catLongSleeve: "長袖Tシャツ", catSweater: "セーター",
+    catHoodies: "パーカー", catJackets: "ジャケット", catDownJacket: "ダウンジャケット",
+    catAccessories: "アクセサリー", catBackpack: "バックパック", catHat: "帽子", catOther: "その他",
+    loading: "⏳ 商品を読み込み中...", noResult: "😕 該当する商品が見つかりません",
+    errorLoad: "❌ 読み込みに失敗しました", buyBtn: "今すぐ購入",
+    chooseAgent: "購入代行を選択", agentSubtitle: "プラットフォームを選択",
+    alertGuide: "📖 購入ガイドのリンクは準備中です。", alertTiktok: "📱 TikTokリンクは準備中です。",
+    prevPage: "前へ", nextPage: "次へ",
+    pageInfo: "{page} / {total} ページ · 全 {count} 件",
+    signupNav: "新規登録", signupModalTitle: "🎁 登録して$450クーポンを獲得",
+    signupModalSub: "KakoBuyの新規ユーザー限定ボーナス。", signupModalBtn: "KakoBuyに登録する",
+    signupModalDecline: "今はしないで続ける", signupFixed: "🎁 登録ボーナス",
+    styleEditLabel: "STYLE EDIT · スタイル", sortHint: "いいねが多い順",
+    styleAll: "すべてのスタイル", styleTrending: "🔥 トレンド",
+    requestInline: "見つからない？リクエスト", noResultFor: '「{kw}」の結果はありません',
+    emptySub: "欲しい商品を教えてください。", requestThisItem: "この商品をリクエスト",
+    requestModalTitle: "商品が見つかりませんか？", requestModalSub: "欲しい商品と連絡先を教えてください。",
+    requestQueryPlaceholder: "商品名、ブランド、リンク...", requestContactPlaceholder: "メール / WhatsApp...",
+    requestSubmitBtn: "リクエスト送信", requestSuccess: "✅ リクエストを受け付けました！",
+    requestError: "❌ 送信に失敗しました。", likeSaved: "❤️ いいね！", likeRemoved: "いいねを取り消しました"
+  },
+  hi: {
+    online: "ऑनलाइन", buyingGuide: "खरीद गाइड",
+    bannerTitle1: "रजिस्टर करें और पाएं", bannerTitle2: "कूपन",
+    bannerSub: "नए उपयोगकर्ताओं के लिए विशेष · सीमित समय · पूरी साइट",
+    searchPlaceholder: "🔍 उत्पाद खोजें...",
+    priceRange: "मूल्य सीमा ($)", btnFilter: "फ़िल्टर", btnReset: "रीसेट",
+    catAll: "सभी", catShoes: "जूते", catBoots: "बूट्स", catShorts: "शॉर्ट्स", catPants: "पैंट्स",
+    catShirts: "शर्ट्स", catTshirt: "टी-शर्ट्स", catLongSleeve: "लॉन्ग स्लीव", catSweater: "स्वेटर",
+    catHoodies: "हुडीज", catJackets: "जैकेट्स", catDownJacket: "डाउन जैकेट्स",
+    catAccessories: "एक्सेसरीज", catBackpack: "बैकपैक", catHat: "टोपी", catOther: "अन्य",
+    loading: "⏳ उत्पाद लोड हो रहे हैं...", noResult: "😕 कोई मिलान उत्पाद नहीं मिला",
+    errorLoad: "❌ लोड विफल", buyBtn: "अभी खरीदें",
+    chooseAgent: "खरीद एजेंट चुनें", agentSubtitle: "अपना पसंदीदा खरीद प्लेटफॉर्म चुनें",
+    alertGuide: "📖 खरीद गाइड लिंक अभी सेट नहीं है।", alertTiktok: "📱 TikTok लिंक अभी सेट नहीं है।",
+    prevPage: "पिछला", nextPage: "अगला",
+    pageInfo: "पृष्ठ {page} / {total} · कुल {count} आइटम",
+    signupNav: "साइन अप करें", signupModalTitle: "🎁 रजिस्टर करें और $450 कूपन पाएं",
+    signupModalSub: "KakoBuy पर नए उपयोगकर्ताओं के लिए विशेष बोनस।", signupModalBtn: "KakoBuy पर रजिस्टर करें",
+    signupModalDecline: "नहीं धन्यवाद", signupFixed: "🎁 साइन अप बोनस",
+    styleEditLabel: "STYLE EDIT · स्टाइल्स", sortHint: "सबसे ज़्यादा पसंद किए गए पहले",
+    styleAll: "सभी स्टाइल्स", styleTrending: "🔥 ट्रेंडिंग",
+    requestInline: "नहीं मिला? आइटम रिक्वेस्ट करें", noResultFor: '"{kw}" के लिए कोई परिणाम नहीं',
+    emptySub: "बताएं आप क्या ढूंढ रहे हैं।", requestThisItem: "यह आइटम रिक्वेस्ट करें",
+    requestModalTitle: "उत्पाद नहीं मिला?", requestModalSub: "बताएं आप क्या ढूंढ रहे हैं।",
+    requestQueryPlaceholder: "उत्पाद नाम, ब्रांड या लिंक...", requestContactPlaceholder: "ईमेल / WhatsApp...",
+    requestSubmitBtn: "रिक्वेस्ट भेजें", requestSuccess: "✅ रिक्वेस्ट मिल गई!",
+    requestError: "❌ भेजने में विफल।", likeSaved: "❤️ पसंद किया!", likeRemoved: "लाइक हटाया गया"
+  }
+};
+
+let currentLang = 'en';
+let isLoading = true;
+let allProducts = [];
+let currentCategory = 'all';
+let currentStyle = 'all';
+let currentSubStyle = 'all';
+let currentKeyword = '';
+let priceMin = null;
+let priceMax = null;
+let currentPage = 1;
+const PAGE_SIZE = 24;
+let trendingKeywords = [
+  'varsity','y2k','workwear','gorpcore','preppy','british','streetwear','plaid','tweed',
+  'cardigan','corduroy','rugby','cargo','denim','grunge','retro','old money','fleece','skate','punk'
+];
+
+const STYLE_TREE = {
+  all: { label: 'All Vibes', labelZh: '全部风格', subs: [] },
+  trending: { label: '🔥 Trending Now', labelZh: '🔥 欧美热门', subs: [] },
+  british: {
+    label: 'British', labelZh: '英伦风',
+    subs: [
+      { id: 'preppy_collegiate', label: 'Preppy & Collegiate', labelZh: '学院预科' },
+      { id: 'mod_retro_uk', label: 'Mod & Retro UK', labelZh: '摩登复古' },
+      { id: 'highland_heritage', label: 'Highland & Heritage', labelZh: '高地传统' },
+      { id: 'uk_grunge_indie', label: 'UK Grunge & Indie', labelZh: '英伦摇滚' }
+    ]
+  },
+  american_street: {
+    label: 'American Street', labelZh: '美式街头',
+    subs: [
+      { id: 'varsity_prep', label: 'Varsity & Prep', labelZh: '常春藤/棒球' },
+      { id: 'skate_y2k', label: 'Skate & Y2K', labelZh: '滑板/千禧' },
+      { id: 'workwear_utility', label: 'Workwear & Utility', labelZh: '美式工装' }
+    ]
+  },
+  subculture_vintage: {
+    label: 'Subculture & Vintage', labelZh: '亚文化复古',
+    subs: [
+      { id: 'grunge_punk', label: 'Grunge & Punk', labelZh: '颓废朋克' },
+      { id: 'indie_sleaze_archive', label: 'Indie Sleaze & Archive', labelZh: '独立复古' },
+      { id: 'y2k_retro', label: 'Y2K & Retro', labelZh: '千禧复古' }
+    ]
+  },
+  clean_old_money: {
+    label: 'Clean & Old Money', labelZh: '老钱极简',
+    subs: [
+      { id: 'old_money', label: 'Old Money', labelZh: '老钱风' },
+      { id: 'minimal_quiet_luxury', label: 'Minimal & Quiet Luxury', labelZh: '极简静奢' }
+    ]
+  },
+  gorpcore_sporty: {
+    label: 'Gorpcore & Sporty', labelZh: '户外机能',
+    subs: [
+      { id: 'gorpcore_outdoor', label: 'Gorpcore & Outdoor', labelZh: '户外机能' },
+      { id: 'track_blokecore', label: 'Track & Blokecore', labelZh: '运动复古' }
+    ]
+  }
+};
+
+function t(key) {
+  return (translations[currentLang] && translations[currentLang][key]) || translations.en[key] || '';
+}
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function hashId(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'p_' + (h >>> 0).toString(36);
+}
+function getVisitorToken() {
+  let v = localStorage.getItem('qcg_visitor_token');
+  if (!v) {
+    v = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    localStorage.setItem('qcg_visitor_token', v);
+  }
+  return v;
+}
+function getLikedSet() {
+  try { return new Set(JSON.parse(localStorage.getItem('qcg_liked_ids') || '[]')); }
+  catch (e) { return new Set(); }
+}
+function saveLikedSet(set) {
+  localStorage.setItem('qcg_liked_ids', JSON.stringify(Array.from(set)));
+}
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('qcgToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// ===== 多语言 =====
+function changeLanguage(lang) {
+  currentLang = translations[lang] ? lang : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    const val = t(k);
+    if (val) el.innerHTML = val;
+  });
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput) searchInput.placeholder = t('searchPlaceholder');
+  const minPrice = document.getElementById('minPrice');
+  const maxPrice = document.getElementById('maxPrice');
+  if (minPrice) minPrice.placeholder = currentLang === 'zh' ? '最低' : (currentLang === 'ja' ? '最小' : 'Min');
+  if (maxPrice) maxPrice.placeholder = currentLang === 'zh' ? '最高' : (currentLang === 'ja' ? '最大' : 'Max');
+  const rq = document.getElementById('requestQuery');
+  const rc = document.getElementById('requestContactValue');
+  if (rq) rq.placeholder = t('requestQueryPlaceholder');
+  if (rc) rc.placeholder = t('requestContactPlaceholder');
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  renderStyleNav();
+  if (!isLoading) renderProducts();
+}
+
+// ===== 博主 / 联盟配置（完全保留原逻辑） =====
+const DEFAULT_BLOGGER_CONFIG = {
+  affcode: 'troyfinds',
+  coupon1: 'troy15',
+  coupon2: 'Troy20',
+  discount1: '$15 off',
+  discount2: '20% off',
+  litbuyCode: 'JINWOO',
+  usfansCode: '9SGVFY'
+};
+const BLOGGER_CONFIG_API = '';
+const BLOGGER_CONFIG = {
+  'default': { ...DEFAULT_BLOGGER_CONFIG },
+  'blogger1': { ...DEFAULT_BLOGGER_CONFIG },
+  'blogger2': { ...DEFAULT_BLOGGER_CONFIG, affcode: 'Jimmyr3ps', coupon1: '215', coupon2: '220', discount1: '$15 off', discount2: '20% off', litbuyCode: 'JINWOO', usfansCode: '9SGVFY' },
+  'blogger5': { ...DEFAULT_BLOGGER_CONFIG, affcode: 'qvr8r', coupon1: '515', coupon2: '520', discount1: '$15 off', discount2: '20% off', litbuyCode: '55', usfansCode: '55' }
+};
+function getSubdomainPrefix(hostname) {
+  const host = String(hostname || '').toLowerCase();
+  const parts = host.split('.');
+  if (parts.length < 3) return '';
+  const sub = parts[0];
+  return sub === 'www' ? '' : sub;
+}
+function resolveBloggerConfig() {
+  const params = new URLSearchParams(window.location.search);
+  const ref = (params.get('ref') || '').trim().toLowerCase();
+  const host = window.location.hostname.toLowerCase();
+  const sub = getSubdomainPrefix(host);
+  let matchedKey = null;
+  if (ref && BLOGGER_CONFIG[ref]) matchedKey = ref;
+  if (!matchedKey && BLOGGER_CONFIG[host]) matchedKey = host;
+  if (!matchedKey && sub && BLOGGER_CONFIG[sub]) matchedKey = sub;
+  const base = { ...DEFAULT_BLOGGER_CONFIG };
+  const specific = matchedKey ? (BLOGGER_CONFIG[matchedKey] || {}) : {};
+  return {
+    ...base,
+    ...specific,
+    _matchedKey: matchedKey || 'default',
+    _subdomain: sub,
+    _isDefaultFallback: !matchedKey
+  };
+}
+let config = resolveBloggerConfig();
+const affcode = config.affcode;
+
+async function tryLoadRemoteBloggerConfig() {
+  if (!BLOGGER_CONFIG_API) return;
+  try {
+    const res = await fetch(BLOGGER_CONFIG_API);
+    if (!res.ok) return;
+    const remote = await res.json();
+    const list = Array.isArray(remote) ? remote : Object.values(remote);
+    const host = window.location.hostname.toLowerCase();
+    const sub = getSubdomainPrefix(host);
+    const params = new URLSearchParams(window.location.search);
+    const ref = (params.get('ref') || '').trim().toLowerCase();
+    const hit = list.find(item => {
+      if (!item) return false;
+      const keys = [item.domain, item.host, item.subdomain, item.sub, item.key, item.id]
+        .filter(Boolean).map(v => String(v).trim().toLowerCase());
+      return keys.some(k => k === host || (sub && k === sub) || (ref && k === ref));
+    });
+    if (hit) {
+      config = {
+        ...DEFAULT_BLOGGER_CONFIG,
+        ...hit,
+        _matchedKey: hit.subdomain || hit.domain || sub || 'remote',
+        _subdomain: sub,
+        _isDefaultFallback: false
+      };
+      updateCouponDisplay();
+      if (!isLoading) renderProducts();
+    }
+  } catch (e) {
+    console.warn('[BloggerConfig] remote load failed', e);
+  }
+}
+function updateCouponDisplay() {
+  document.getElementById('bannerCoupon1').textContent = config.coupon1;
+  document.getElementById('bannerCoupon2').textContent = config.coupon2;
+  document.getElementById('bannerDiscount1').textContent = config.discount1;
+  document.getElementById('bannerDiscount2').textContent = config.discount2;
+  const copyBtns = document.querySelectorAll('.copy-btn');
+  if (copyBtns[0]) copyBtns[0].dataset.copy = config.coupon1;
+  if (copyBtns[1]) copyBtns[1].dataset.copy = config.coupon2;
+  const signupUrl = `https://ikako.vip/r/${config.affcode}`;
+  document.querySelectorAll('.js-signup-link').forEach(a => { a.href = signupUrl; });
+}
+
+// ===== 分类映射（保留原逻辑） =====
+function mapCategory(raw) {
+  const original = String(raw || '').trim();
+  const c = original.toLowerCase();
+  const compact = c.replace(/[-_/]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!compact) return { primary: 'other', groups: ['other'] };
+  if (compact === 't shirt' || compact === 'tshirt' || compact === 't-shirts' || compact === 'tshirts' || compact === 'tee' || compact === 'tees') {
+    return { primary: 't-shirt', groups: ['t-shirt', 'shirts'] };
+  }
+  if (compact.includes('long sleeve') || compact.includes('longsleeve') || compact === 'long tee' || compact === 'ls tee') {
+    return { primary: 'long-sleeve-tee', groups: ['long-sleeve-tee', 't-shirt', 'shirts'] };
+  }
+  if (compact.includes('sweater') || compact.includes('knit') || compact.includes('pullover')) {
+    return { primary: 'sweater', groups: ['sweater', 'shirts'] };
+  }
+  if (compact === 'shirt' || compact === 'shirts' || compact === 'blouse' || compact === 'top' || compact === 'tops') {
+    return { primary: 'shirts', groups: ['shirts'] };
+  }
+  if (compact.includes('down jacket') || compact.includes('down-jacket') || compact.includes('puffer') || compact.includes('down coat')) {
+    return { primary: 'down-jacket', groups: ['down-jacket', 'jackets'] };
+  }
+  if (compact === 'jacket' || compact === 'jackets' || compact === 'coat' || compact === 'coats' || compact === 'outerwear') {
+    return { primary: 'jackets', groups: ['jackets'] };
+  }
+  if (compact === 'hoodie' || compact === 'hoodies' || compact === 'sweatshirt' || compact === 'sweatshirts') {
+    return { primary: 'hoodies', groups: ['hoodies'] };
+  }
+  if (compact === 'boot' || compact === 'boots' || compact.includes('ankle boot') || compact.includes('martin boot')) {
+    return { primary: 'boots', groups: ['boots', 'shoes'] };
+  }
+  if (compact === 'shoe' || compact === 'shoes' || compact === 'sneaker' || compact === 'sneakers' || compact === 'footwear') {
+    return { primary: 'shoes', groups: ['shoes'] };
+  }
+  if (compact === 'short' || compact === 'shorts') return { primary: 'shorts', groups: ['shorts'] };
+  if (compact === 'pant' || compact === 'pants' || compact === 'trouser' || compact === 'trousers' || compact === 'jeans') {
+    return { primary: 'pants', groups: ['pants'] };
+  }
+  if (compact.includes('backpack') || compact.includes('bag') || compact.includes('tote')) {
+    if (compact.includes('backpack')) return { primary: 'backpack', groups: ['backpack', 'accessories'] };
+    return { primary: 'accessories', groups: ['accessories'] };
+  }
+  if (compact === 'hat' || compact === 'hats' || compact === 'cap' || compact === 'caps') {
+    return { primary: 'hat', groups: ['hat', 'accessories'] };
+  }
+  if (compact === 'accessory' || compact === 'accessories' || compact === 'belt' || compact === 'watch' || compact === 'jewelry') {
+    return { primary: 'accessories', groups: ['accessories'] };
+  }
+  return { primary: compact, groups: [compact, 'other'] };
+}
+
+// ===== 风格自动推断 =====
+function inferStyles(text) {
+  const s = text.toLowerCase();
+  const tags = new Set();
+  const add = (main, sub) => { tags.add(main); if (sub) tags.add(sub); };
+  if (/tweed|plaid|burberry|duffle|harrington|polo|rugby|loafer|oxford|chelsea boot|barbour|waxed|argyle|cable knit|cardigan|highland|preppy|collegiate|mod|parka|tartan|corduroy/.test(s)) {
+    add('british', /preppy|polo|rugby|collegiate|oxford|loafer/.test(s)
+      ? 'preppy_collegiate'
+      : /mod|parka|retro/.test(s)
+        ? 'mod_retro_uk'
+        : /tweed|highland|cable knit|tartan/.test(s)
+          ? 'highland_heritage'
+          : 'uk_grunge_indie');
+  }
+  if (/varsity|jersey|letterman|hoodie|baggy|cargo|skate|stussy|supreme|bape|camo|workwear|carhartt|dickies|denim jacket|graphic tee|y2k/.test(s)) {
+    add('american_street', /varsity|jersey|letterman/.test(s)
+      ? 'varsity_prep'
+      : /workwear|carhartt|dickies|cargo/.test(s)
+        ? 'workwear_utility'
+        : 'skate_y2k');
+  }
+  if (/grunge|punk|distressed|vintage|archive|goth|rock|band tee|leather jacket|flannel|ripped|combat boot|retro/.test(s)) {
+    add('subculture_vintage', /grunge|punk|rock|band tee|leather|combat/.test(s)
+      ? 'grunge_punk'
+      : /y2k|retro/.test(s)
+        ? 'y2k_retro'
+        : 'indie_sleaze_archive');
+  }
+  if (/old money|minimal|quiet luxury|knit|trench|cashmere|linen|tailored|blazer|monochrome|ralph lauren/.test(s)) {
+    add('clean_old_money', /old money|ralph lauren|blazer/.test(s)
+      ? 'old_money'
+      : 'minimal_quiet_luxury');
+  }
+  if (/gore-tex|goretex|fleece|windbreaker|shell|arc'teryx|north face|salomon|hiking|outdoor|sport|track|soccer|blokecore|puffer/.test(s)) {
+    add('gorpcore_sporty', /track|soccer|blokecore/.test(s)
+      ? 'track_blokecore'
+      : 'gorpcore_outdoor');
+  }
+  return Array.from(tags);
+}
+
+// ===== 商品数据 =====
+const API_URL = 'https://api.sheetbest.com/sheets/c952fe3d-76d4-47e4-aa7d-05e3c2a29bf5';
+const grid = document.getElementById('productGrid');
+const paginationEl = document.getElementById('pagination');
+const searchInput = document.getElementById('searchInput');
+const categoryBtns = document.querySelectorAll('.category-btn');
+const minPriceInput = document.getElementById('minPrice');
+const maxPriceInput = document.getElementById('maxPrice');
+const loggedSearches = new Set();
+
+function normalizeProduct(raw, idx) {
+  const displayName = String(raw.display_name || raw.name || '').trim();
+  const rawName = String(raw.name || '').trim();
+  let displayPrice = parseFloat(raw.display_price);
+  if (isNaN(displayPrice) || displayPrice <= 0) {
+    const cny = parseFloat(raw.price || raw['价格']);
+    displayPrice = !isNaN(cny) ? cny / 6.16 : 0;
+  }
+  const catInfo = mapCategory(raw.category || raw['类别']);
+  const rawLink = raw.link || raw['链接'] || raw['商品链接'] || '';
+  let link = String(rawLink).trim();
+  if (link === '未找到' || link === '#N/A' || link === 'N/A' || !link.startsWith('http')) link = '';
+  const image = String(raw.image || '').trim();
+  const idSource = String(raw.product_id || raw.id || `${displayName}|${link}|${image}`);
+  const productId = raw.product_id ? String(raw.product_id) : hashId(idSource);
+
+  let styleTags = [];
+  const rawTags = raw.style_tags || raw.style || raw.vibe || '';
+  if (rawTags) {
+    styleTags = String(rawTags).split(/[,;/|]+/).map(v => v.trim().toLowerCase()).filter(Boolean);
+  }
+  const inferred = inferStyles(`${displayName} ${rawName} ${raw.category || ''}`);
+  const mergedTags = Array.from(new Set([...styleTags, ...inferred]));
+
+  const searchText = `${displayName} ${rawName} ${raw.category || ''} ${mergedTags.join(' ')}`.toLowerCase();
+  const trendHit = trendingKeywords.some(kw => searchText.includes(kw.toLowerCase()));
+
+  return {
+    productId,
+    displayName,
+    rawName,
+    displayPrice,
+    category: catInfo.primary,
+    categoryGroups: catInfo.groups,
+    rawCategory: String(raw.category || raw['类别'] || '').trim(),
+    link,
+    image,
+    searchText,
+    styleTags: mergedTags,
+    trendHit,
+    likes_count: 0,
+    liked: false,
+    originalIndex: idx,
+    hotScore: 0
+  };
+}
+
+// ===== 代购平台链接（保留原逻辑） =====
+function generateAgentLinks(originalUrl) {
+  let itemId = '';
+  try {
+    const urlObj = new URL(originalUrl);
+    itemId = urlObj.searchParams.get('itemID') || urlObj.searchParams.get('id');
+  } catch (e) {
+    const match = originalUrl.match(/itemID(?:=|%3D)(\d+)/i) || originalUrl.match(/id(?:=|%3D)(\d+)/i);
+    if (match) itemId = match[1];
+  }
+  const encodedUrl = encodeURIComponent(originalUrl);
+  if (!itemId) {
+    return [
+      { name: 'KakoBuy', url: `https://item2.kakobuy.com/item/details?url=${encodedUrl}&affcode=${config.affcode}` },
+      { name: 'Litbuy', url: `https://litbuy.com/?inviteCode=${config.litbuyCode}` },
+      { name: 'Usfans', url: `https://usfans.com/?ref=${config.usfansCode}` },
+      { name: 'Oopbuy', url: `https://oopbuy.com/` }
+    ];
+  }
+  return [
+    { name: 'KakoBuy', url: `https://item2.kakobuy.com/item/details?url=${encodedUrl}&affcode=${config.affcode}` },
+    { name: 'Litbuy', url: `https://litbuy.com/product/weidian/${itemId}?inviteCode=${config.litbuyCode}` },
+    { name: 'Usfans', url: `https://usfans.com/product/3/${itemId}?ref=${config.usfansCode}` },
+    { name: 'Oopbuy', url: `https://oopbuy.com/product/weidian/${itemId}?originKeywordUrl=${encodedUrl}` }
+  ];
+}
+window.openAgentModal = function(originalUrl) {
+  const agents = generateAgentLinks(originalUrl);
+  const agentList = document.getElementById('agentList');
+  agentList.innerHTML = agents.map(agent => `
+    <a href="${escapeHtml(agent.url)}" target="_blank" class="agent-btn">
+      <span>${escapeHtml(agent.name)}</span>
+      <i class="fas fa-arrow-right arrow"></i>
+    </a>
+  `).join('');
+  document.getElementById('agentModal').classList.add('active');
+};
+
+function recomputeHotScores() {
+  const maxLikes = Math.max(1, ...allProducts.map(p => p.likes_count || 0));
+  allProducts.forEach(p => {
+    const trendScore = p.trendHit ? 1 : (p.styleTags.length ? 0.3 : 0);
+    const likeScore = (p.likes_count || 0) / maxLikes;
+    p.hotScore = trendScore * 0.6 + likeScore * 0.4;
+  });
+}
+
+// ===== 风格导航 =====
+function renderStyleNav() {
+  const nav = document.getElementById('styleNav');
+  const subNav = document.getElementById('subStyleNav');
+  if (!nav || !subNav) return;
+
+  nav.innerHTML = Object.keys(STYLE_TREE).map(k => {
+    const item = STYLE_TREE[k];
+    const label = k === 'all'
+      ? t('styleAll')
+      : k === 'trending'
+        ? t('styleTrending')
+        : (currentLang === 'zh' ? `${item.labelZh} · ${item.label}` : item.label);
+    return `<button type="button" class="style-btn ${currentStyle === k ? 'active' : ''} ${k === 'trending' ? 'trending-btn' : ''}" data-style="${k}">${escapeHtml(label)}</button>`;
+  }).join('');
+
+  nav.querySelectorAll('.style-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentStyle = btn.dataset.style;
+      currentSubStyle = 'all';
+      currentPage = 1;
+      renderStyleNav();
+      renderProducts();
+    });
+  });
+
+  const subs = STYLE_TREE[currentStyle]?.subs || [];
+  if (!subs.length) {
+    subNav.innerHTML = '';
+  } else {
+    subNav.innerHTML = subs.map(s => {
+      const label = currentLang === 'zh' ? `${s.labelZh} · ${s.label}` : s.label;
+      return `<button type="button" class="substyle-btn ${currentSubStyle === s.id ? 'active' : ''}" data-sub="${s.id}">${escapeHtml(label)}</button>`;
+    }).join('');
+    subNav.querySelectorAll('.substyle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentSubStyle = (currentSubStyle === btn.dataset.sub) ? 'all' : btn.dataset.sub;
+        currentPage = 1;
+        renderStyleNav();
+        renderProducts();
+      });
+    });
+  }
+}
+
+// ===== 筛选与排序 =====
+function getFilteredProducts() {
+  const kw = currentKeyword.trim().toLowerCase();
+  const list = allProducts.filter(p => {
+    const categoryMatch = currentCategory === 'all' || (p.categoryGroups && p.categoryGroups.includes(currentCategory));
+    const keywordMatch = !kw || p.searchText.includes(kw);
+    let styleMatch = true;
+    if (currentStyle === 'trending') {
+      styleMatch = p.trendHit || p.hotScore >= 0.35;
+    } else if (currentStyle && currentStyle !== 'all') {
+      styleMatch = currentSubStyle !== 'all'
+        ? p.styleTags.includes(currentSubStyle)
+        : p.styleTags.includes(currentStyle);
+    }
+    let priceMatch = true;
+    if (priceMin !== null && p.displayPrice < priceMin) priceMatch = false;
+    if (priceMax !== null && p.displayPrice > priceMax) priceMatch = false;
+    return categoryMatch && keywordMatch && styleMatch && priceMatch;
+  });
+
+  if (currentStyle === 'trending') {
+    list.sort((a, b) => (b.hotScore - a.hotScore) || (b.likes_count - a.likes_count) || (a.originalIndex - b.originalIndex));
+  } else {
+    list.sort((a, b) => (b.likes_count - a.likes_count) || (a.originalIndex - b.originalIndex));
+  }
+  return list;
+}
+
+function buildPageItems(totalPages, page) {
+  const items = [];
+  const delta = 2;
+  if (totalPages <= 7) {
+    for (let i = 1; i <= totalPages; i++) items.push(i);
+    return items;
+  }
+  items.push(1);
+  const left = Math.max(2, page - delta);
+  const right = Math.min(totalPages - 1, page + delta);
+  if (left > 2) items.push('...');
+  for (let i = left; i <= right; i++) items.push(i);
+  if (right < totalPages - 1) items.push('...');
+  items.push(totalPages);
+  return items;
+}
+
+function renderPagination(totalPages, totalCount) {
+  if (totalPages <= 1) {
+    paginationEl.classList.remove('show');
+    paginationEl.innerHTML = '';
+    return;
+  }
+  const pageItems = buildPageItems(totalPages, currentPage);
+  const prevDisabled = currentPage <= 1 ? 'disabled' : '';
+  const nextDisabled = currentPage >= totalPages ? 'disabled' : '';
+  const buttonsHTML = pageItems.map(item => {
+    if (item === '...') return `<span class="page-ellipsis">...</span>`;
+    return `<button type="button" class="page-btn ${item === currentPage ? 'active' : ''}" onclick="goToPage(${item})">${item}</button>`;
+  }).join('');
+  const info = t('pageInfo')
+    .replace('{page}', currentPage)
+    .replace('{total}', totalPages)
+    .replace('{count}', totalCount);
+
+  paginationEl.innerHTML = `
+    <button type="button" class="page-btn" onclick="goToPage(${currentPage - 1})" ${prevDisabled}>
+      <i class="fas fa-chevron-left" style="margin-right:4px;"></i>${t('prevPage')}
+    </button>
+    ${buttonsHTML}
+    <button type="button" class="page-btn" onclick="goToPage(${currentPage + 1})" ${nextDisabled}>
+      ${t('nextPage')}<i class="fas fa-chevron-right" style="margin-left:4px;"></i>
+    </button>
+    <div class="page-info">${escapeHtml(info)}</div>
+  `;
+  paginationEl.classList.add('show');
+}
+
+window.goToPage = function(page) {
+  const filtered = getFilteredProducts();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  if (page < 1 || page > totalPages || page === currentPage) return;
+  currentPage = page;
+  renderProducts();
+  const gridTop = grid.getBoundingClientRect().top + window.pageYOffset - 100;
+  window.scrollTo({ top: Math.max(gridTop, 0), behavior: 'smooth' });
+};
+
+// ===== 渲染商品 =====
+function renderProducts() {
+  const filtered = getFilteredProducts();
+
+  if (filtered.length === 0) {
+    const kwText = currentKeyword.trim();
+    if (kwText) {
+      const title = t('noResultFor').replace('{kw}', escapeHtml(kwText));
+      grid.innerHTML = `
+        <div class="empty-request-card">
+          <div class="empty-title">${title}</div>
+          <div class="empty-sub">${escapeHtml(t('emptySub'))}</div>
+          <button type="button" class="request-cta-btn" onclick="openRequestModal('${escapeHtml(kwText).replace(/'/g, '&#39;')}')">
+            <i class="far fa-paper-plane"></i> ${escapeHtml(t('requestThisItem'))}
+          </button>
+        </div>
+      `;
+      if (!loggedSearches.has(kwText.toLowerCase())) {
+        loggedSearches.add(kwText.toLowerCase());
+        fetch('/api/request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query_text: kwText, contact_type: 'search_log', contact_value: 'auto' })
+        }).catch(() => {});
+      }
+    } else {
+      grid.innerHTML = `<div class="no-result">${t('noResult')}</div>`;
+    }
+    paginationEl.classList.remove('show');
+    paginationEl.innerHTML = '';
+    return;
+  }
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  if (currentPage > totalPages) currentPage = totalPages;
+  if (currentPage < 1) currentPage = 1;
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageProducts = filtered.slice(start, start + PAGE_SIZE);
+
+  grid.innerHTML = pageProducts.map(p => {
+    const safeName = escapeHtml(p.displayName);
+    const safeImage = escapeHtml(p.image);
+    const safeLink = escapeHtml(p.link);
+
+    const mainStyle = p.styleTags.find(x => STYLE_TREE[x] && x !== 'all' && x !== 'trending');
+    const subStyle = p.styleTags.find(x => Object.values(STYLE_TREE).some(st => st.subs.some(sub => sub.id === x)));
+
+    const tagHtml = [];
+    if (p.trendHit) {
+      tagHtml.push(`<span class="product-tag hot-tag" onclick="event.stopPropagation();jumpToTrending()">🔥 Hot</span>`);
+    }
+    if (mainStyle && STYLE_TREE[mainStyle]) {
+      const label = currentLang === 'zh' ? STYLE_TREE[mainStyle].labelZh : STYLE_TREE[mainStyle].label;
+      tagHtml.push(`<span class="product-tag" onclick="event.stopPropagation();jumpToStyle('${mainStyle}')">${escapeHtml(label)}</span>`);
+    }
+    if (subStyle) {
+      for (const st of Object.values(STYLE_TREE)) {
+        const hit = st.subs.find(s => s.id === subStyle);
+        if (hit) {
+          const label = currentLang === 'zh' ? hit.labelZh : hit.label;
+          tagHtml.push(`<span class="product-tag" onclick="event.stopPropagation();jumpToStyle('${hit.id}')">${escapeHtml(label)}</span>`);
+          break;
+        }
+      }
+    }
+
+    return `
+      <div class="product-card" onclick="openAgentModal(this.dataset.link)" data-link="${safeLink}">
+        <div class="product-image-wrapper">
+          ${p.image ? `<img class="product-image" src="${safeImage}" alt="${safeName}" loading="lazy" decoding="async" onerror="this.style.display='none'" />` : ''}
+          <button type="button" class="like-btn ${p.liked ? 'liked' : ''}" onclick="toggleLike(event,this,'${escapeHtml(p.productId)}')">
+            <i class="${p.liked ? 'fas' : 'far'} fa-heart"></i><span>${p.likes_count || 0}</span>
+          </button>
+        </div>
+        <div class="product-tags">${tagHtml.join('')}</div>
+        <div class="product-name">${safeName}</div>
+        <div class="product-price">$${p.displayPrice.toFixed(2)}</div>
+        <div class="product-link-btn">${escapeHtml(t('buyBtn'))}</div>
+      </div>
+    `;
+  }).join('');
+
+  renderPagination(totalPages, filtered.length);
+}
+
+window.jumpToTrending = function() {
+  currentStyle = 'trending';
+  currentSubStyle = 'all';
+  currentPage = 1;
+  renderStyleNav();
+  renderProducts();
+};
+window.jumpToStyle = function(tag) {
+  for (const [k, v] of Object.entries(STYLE_TREE)) {
+    if (k === tag) {
+      currentStyle = k;
+      currentSubStyle = 'all';
+      currentPage = 1;
+      renderStyleNav();
+      renderProducts();
+      return;
+    }
+    if (v.subs.some(s => s.id === tag)) {
+      currentStyle = k;
+      currentSubStyle = tag;
+      currentPage = 1;
+      renderStyleNav();
+      renderProducts();
+      return;
+    }
+  }
+};
+
+window.toggleLike = async function(event, btn, productId) {
+  event.stopPropagation();
+  const p = allProducts.find(item => item.productId === productId);
+  if (!p) return;
+  const likedSet = getLikedSet();
+  const action = p.liked ? 'unlike' : 'like';
+
+  p.liked = !p.liked;
+  if (p.liked) {
+    p.likes_count = (p.likes_count || 0) + 1;
+    likedSet.add(productId);
+  } else {
+    p.likes_count = Math.max(0, (p.likes_count || 0) - 1);
+    likedSet.delete(productId);
+  }
+  saveLikedSet(likedSet);
+
+  btn.classList.toggle('liked', p.liked);
+  btn.classList.add('pop');
+  setTimeout(() => btn.classList.remove('pop'), 300);
+  const icon = btn.querySelector('i');
+  if (icon) icon.className = p.liked ? 'fas fa-heart' : 'far fa-heart';
+  const span = btn.querySelector('span');
+  if (span) span.textContent = p.likes_count;
+
+  showToast(p.liked ? t('likeSaved') : t('likeRemoved'));
+
+  try {
+    const res = await fetch('/api/like', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product_id: productId, visitor_token: getVisitorToken(), action })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (typeof data.likes_count === 'number') {
+        p.likes_count = data.likes_count;
+        if (span) span.textContent = p.likes_count;
+      }
+    }
+  } catch (e) {}
+
+  recomputeHotScores();
+  setTimeout(() => { if (!isLoading) renderProducts(); }, 600);
+};
+
+async function loadLikesAndTrending() {
+  try {
+    const [likesRes, trendRes] = await Promise.all([
+      fetch('/api/likes').catch(() => null),
+      fetch('/api/trending').catch(() => null)
+    ]);
+    const likedSet = getLikedSet();
+
+    if (likesRes && likesRes.ok) {
+      const data = await likesRes.json();
+      const stats = data.stats || {};
+      allProducts.forEach(p => { p.likes_count = stats[p.productId] || 0; });
+    }
+    if (trendRes && trendRes.ok) {
+      const data = await trendRes.json();
+      if (Array.isArray(data.keywords) && data.keywords.length) {
+        const dynamic = data.keywords.map(k => k.keyword).filter(Boolean);
+        if (dynamic.length) trendingKeywords = Array.from(new Set([...dynamic, ...trendingKeywords]));
+        allProducts.forEach(p => {
+          p.trendHit = trendingKeywords.some(kw => p.searchText.includes(kw.toLowerCase()));
+        });
+      }
+    }
+    allProducts.forEach(p => { p.liked = likedSet.has(p.productId); });
+    recomputeHotScores();
+  } catch (e) {}
+}
+
+async function loadProducts() {
+  try {
+    const response = await fetch(`${API_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    const data = await response.json();
+
+    if (!Array.isArray(data) || data.length === 0) {
+      grid.innerHTML = `<div class="no-result">${t('noResult')}</div>`;
+      isLoading = false;
+      return;
+    }
+
+    allProducts = data
+      .map(normalizeProduct)
+      .filter(p => p.displayName && p.link && p.link.startsWith('http'));
+
+    allProducts.reverse();
+    allProducts.forEach((p, idx) => { p.originalIndex = idx; });
+
+    await loadLikesAndTrending();
+
+    isLoading = false;
+    currentPage = 1;
+    renderStyleNav();
+    renderProducts();
+  } catch (error) {
+    grid.innerHTML = `<div class="error-message">${t('errorLoad')}</div>`;
+    isLoading = false;
+  }
+}
+
+// ===== 弹窗 / 求购 =====
+window.openRequestModal = function(prefill) {
+  const q = document.getElementById('requestQuery');
+  if (q) q.value = prefill || '';
+  const msg = document.getElementById('requestSuccessMsg');
+  const form = document.getElementById('requestForm');
+  if (msg) msg.style.display = 'none';
+  if (form) form.style.display = 'flex';
+  document.getElementById('requestModal').classList.add('active');
+};
+
+const signupPromptModal = document.getElementById('signupPromptModal');
+function closeSignupModal() {
+  signupPromptModal.classList.remove('active');
+}
+document.getElementById('closeSignupModalBtn').addEventListener('click', closeSignupModal);
+document.getElementById('signupDeclineBtn').addEventListener('click', closeSignupModal);
+document.getElementById('signupPromptBtn').addEventListener('click', () => setTimeout(closeSignupModal, 150));
+signupPromptModal.addEventListener('click', function(e) {
+  if (e.target === this) closeSignupModal();
+});
+
+document.getElementById('closeAgentModalBtn').addEventListener('click', () => {
+  document.getElementById('agentModal').classList.remove('active');
+});
+document.getElementById('agentModal').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('active');
+});
+
+document.getElementById('openRequestModalBtn').addEventListener('click', () => {
+  window.openRequestModal(searchInput.value.trim());
+});
+document.getElementById('closeRequestModalBtn').addEventListener('click', () => {
+  document.getElementById('requestModal').classList.remove('active');
+});
+document.getElementById('requestModal').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('active');
+});
+
+document.getElementById('requestForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const queryText = document.getElementById('requestQuery').value.trim();
+  const contactType = document.getElementById('requestContactType').value;
+  const contactValue = document.getElementById('requestContactValue').value.trim();
+  if (!queryText || !contactValue) {
+    showToast(t('requestError'));
+    return;
+  }
+  try {
+    const res = await fetch('/api/request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query_text: queryText, contact_type: contactType, contact_value: contactValue })
+    });
+    if (!res.ok) throw new Error('fail');
+    document.getElementById('requestForm').style.display = 'none';
+    const msg = document.getElementById('requestSuccessMsg');
+    msg.style.display = 'block';
+    msg.textContent = t('requestSuccess');
+  } catch (err) {
+    showToast(t('requestError'));
+  }
+});
+
+// ===== 事件绑定 =====
+document.getElementById('langSelect').addEventListener('change', function() {
+  changeLanguage(this.value);
+});
+
+categoryBtns.forEach(btn => {
+  btn.addEventListener('click', function() {
+    categoryBtns.forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    currentCategory = this.dataset.category;
+    currentPage = 1;
+    if (!isLoading) renderProducts();
+  });
+});
+
+let searchTimer = null;
+searchInput.addEventListener('input', function() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    currentKeyword = this.value.trim();
+    currentPage = 1;
+    if (!isLoading) renderProducts();
+  }, 120);
+});
+
+document.getElementById('applyPriceFilter').addEventListener('click', function() {
+  const minVal = parseFloat(minPriceInput.value);
+  const maxVal = parseFloat(maxPriceInput.value);
+  priceMin = (!isNaN(minVal) && minVal >= 0) ? minVal : null;
+  priceMax = (!isNaN(maxVal) && maxVal >= 0) ? maxVal : null;
+  currentPage = 1;
+  if (!isLoading) renderProducts();
+});
+
+document.getElementById('resetPriceFilter').addEventListener('click', function() {
+  minPriceInput.value = '';
+  maxPriceInput.value = '';
+  priceMin = null;
+  priceMax = null;
+  currentPage = 1;
+  if (!isLoading) renderProducts();
+});
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    const code = this.dataset.copy;
+    if (!code) return;
+    navigator.clipboard.writeText(code).then(() => {
+      const icon = this.querySelector('i');
+      if (icon) {
+        const original = icon.className;
+        icon.className = 'fas fa-check';
+        setTimeout(() => { icon.className = original; }, 1500);
+      }
+    }).catch(() => {
+      const textArea = document.createElement('textarea');
+      textArea.value = code;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+    });
+  });
+});
+
+document.getElementById('guideBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  alert(t('alertGuide'));
+});
+document.getElementById('tiktokLink').addEventListener('click', (e) => {
+  e.preventDefault();
+  alert(t('alertTiktok'));
+});
+
+function updateOnlineCount() {
+  document.getElementById('onlineCount').textContent = Math.floor(80 + Math.random() * 100);
+}
+updateOnlineCount();
+setInterval(updateOnlineCount, 30000);
+
+const backToTopBtn = document.getElementById('backToTopBtn');
+function handleScroll() {
+  if (window.scrollY > 300) backToTopBtn.classList.add('show');
+  else backToTopBtn.classList.remove('show');
+}
+window.addEventListener('scroll', handleScroll, { passive: true });
+backToTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+handleScroll();
+
+// ===== 启动 =====
+updateCouponDisplay();
+changeLanguage('en');
+loadProducts();
+tryLoadRemoteBloggerConfig();
+</script>
 </body>
 </html>
