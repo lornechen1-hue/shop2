@@ -244,30 +244,6 @@
         .search-box::placeholder { color: #999; }
         .search-box:focus { border-color: #111; }
 
-        /* ===== 热搜词标签 ===== */
-        .top-searches {
-            display: none;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 12px;
-            font-size: 0.85rem;
-            color: #888;
-        }
-        .search-tag {
-            background: #f5f5f5;
-            color: #333;
-            padding: 6px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            border: 1px solid transparent;
-        }
-        .search-tag:hover {
-            background: #111;
-            color: #fff;
-        }
-
         /* ===== 价格筛选区域 ===== */
         .filter-section {
             display: flex;
@@ -836,7 +812,7 @@
         <!-- ===== 顶部导航栏 ===== -->
         <header class="top-nav">
             <div class="nav-left">
-                <div class="logo">Kakobuy <span>Finds</span></div>
+                <div class="logo">qcgallery <span>Finds</span></div>
                 <div class="online-badge">
                     <span class="dot"></span>
                     <span data-i18n="online">Online</span> <span class="num" id="onlineCount">128</span>
@@ -872,20 +848,19 @@
             </div>
             <div class="banner-codes">
                 <span class="code-badge">
-                    🎟️ <strong id="bannerCoupon1">PICKLE</strong> &nbsp; <span id="bannerDiscount1">$15 off</span>
-                    <button class="copy-btn" data-copy="PICKLE" title="Copy code"><i class="far fa-copy"></i></button>
+                    🎟️ <strong id="bannerCoupon1">troy15</strong> &nbsp; <span id="bannerDiscount1">$15 off</span>
+                    <button class="copy-btn" data-copy="troy15" title="Copy code"><i class="far fa-copy"></i></button>
                 </span>
                 <span class="code-badge">
-                    🎟️ <strong id="bannerCoupon2">PICKLE20</strong> &nbsp; <span id="bannerDiscount2">20% off</span>
-                    <button class="copy-btn" data-copy="PICKLE20" title="Copy code"><i class="far fa-copy"></i></button>
+                    🎟️ <strong id="bannerCoupon2">Troy20</strong> &nbsp; <span id="bannerDiscount2">20% off</span>
+                    <button class="copy-btn" data-copy="Troy20" title="Copy code"><i class="far fa-copy"></i></button>
                 </span>
             </div>
         </div>
 
-        <!-- ===== 搜索框 & 热搜词 ===== -->
+        <!-- ===== 搜索框 ===== -->
         <div class="search-wrapper">
             <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search product names..." />
-            <div class="top-searches" id="topSearchesContainer"></div>
         </div>
 
         <!-- ===== 价格筛选区域 ===== -->
@@ -983,7 +958,7 @@
                 chooseAgent: "Select Agent to Buy", agentSubtitle: "Choose your preferred purchasing platform",
                 alertGuide: "📖 Buying Guide link pending configuration.",
                 alertTiktok: "📱 TikTok link pending configuration.",
-                topSearches: "Top Searches:", prevPage: "Prev", nextPage: "Next",
+                prevPage: "Prev", nextPage: "Next",
                 pageInfo: "Page {page} of {total} · {count} items",
                 signupNav: "Sign Up",
                 signupModalTitle: "🎁 Register & Get $450 Coupons",
@@ -1006,7 +981,7 @@
                 errorLoad: "❌ 加载失败，请检查网络", buyBtn: "立即购买",
                 chooseAgent: "选择购买平台", agentSubtitle: "请选择您偏好的代购平台进行购买",
                 alertGuide: "📖 购买指南链接待配置。", alertTiktok: "📱 TikTok 链接待配置。",
-                topSearches: "大家都在搜：", prevPage: "上一页", nextPage: "下一页",
+                prevPage: "上一页", nextPage: "下一页",
                 pageInfo: "第 {page} / {total} 页 · 共 {count} 件商品",
                 signupNav: "注册领券",
                 signupModalTitle: "🎁 注册立领 $450 优惠券",
@@ -1030,7 +1005,7 @@
                 chooseAgent: "Elegir agente de compra", agentSubtitle: "Selecciona tu plataforma de compra preferida",
                 alertGuide: "📖 Enlace de guía de compra pendiente.",
                 alertTiktok: "📱 Enlace de TikTok pendiente.",
-                topSearches: "Búsquedas populares:", prevPage: "Anterior", nextPage: "Siguiente",
+                prevPage: "Anterior", nextPage: "Siguiente",
                 pageInfo: "Página {page} de {total} · {count} artículos",
                 signupNav: "Registrarse",
                 signupModalTitle: "🎁 Regístrate y obtén $450 en cupones",
@@ -1054,7 +1029,7 @@
                 chooseAgent: "Choisir un agent d'achat", agentSubtitle: "Sélectionnez votre plateforme d'achat préférée",
                 alertGuide: "📖 Lien du guide d'achat en attente.",
                 alertTiktok: "📱 Lien TikTok en attente.",
-                topSearches: "Recherches populaires :", prevPage: "Précédent", nextPage: "Suivant",
+                prevPage: "Précédent", nextPage: "Suivant",
                 pageInfo: "Page {page} sur {total} · {count} articles",
                 signupNav: "S'inscrire",
                 signupModalTitle: "🎁 Inscrivez-vous et recevez 450 $ de coupons",
@@ -1078,7 +1053,7 @@
                 chooseAgent: "Einkaufsagent wählen", agentSubtitle: "Wählen Sie Ihre bevorzugte Einkaufsplattform",
                 alertGuide: "📖 Link zum Kaufratgeber ausstehend.",
                 alertTiktok: "📱 TikTok-Link ausstehend.",
-                topSearches: "Top-Suchen:", prevPage: "Zurück", nextPage: "Weiter",
+                prevPage: "Zurück", nextPage: "Weiter",
                 pageInfo: "Seite {page} von {total} · {count} Artikel",
                 signupNav: "Anmelden",
                 signupModalTitle: "🎁 Registrieren & 450 $ Gutscheine erhalten",
@@ -1102,7 +1077,7 @@
                 chooseAgent: "اختر وكيل الشراء", agentSubtitle: "اختر منصة الشراء المفضلة لديك",
                 alertGuide: "📖 رابط دليل الشراء قيد الإعداد.",
                 alertTiktok: "📱 رابط TikTok قيد الإعداد.",
-                topSearches: "الأكثر بحثاً:", prevPage: "السابق", nextPage: "التالي",
+                prevPage: "السابق", nextPage: "التالي",
                 pageInfo: "صفحة {page} من {total} · {count} عناصر",
                 signupNav: "التسجيل",
                 signupModalTitle: "🎁 سجل واحصل على قسائم بقيمة 450$",
@@ -1126,7 +1101,7 @@
                 chooseAgent: "Выбрать агента для покупки", agentSubtitle: "Выберите предпочитаемую платформу покупки",
                 alertGuide: "📖 Ссылка на руководство пока не настроена.",
                 alertTiktok: "📱 Ссылка TikTok пока не настроена.",
-                topSearches: "Популярные запросы:", prevPage: "Назад", nextPage: "Вперед",
+                prevPage: "Назад", nextPage: "Вперед",
                 pageInfo: "Страница {page} из {total} · {count} товаров",
                 signupNav: "Регистрация",
                 signupModalTitle: "🎁 Зарегистрируйтесь и получите купоны на $450",
@@ -1150,7 +1125,7 @@
                 chooseAgent: "Escolher agente de compra", agentSubtitle: "Escolha sua plataforma de compra preferida",
                 alertGuide: "📖 Link do guia de compra pendente.",
                 alertTiktok: "📱 Link do TikTok pendente.",
-                topSearches: "Mais buscados:", prevPage: "Anterior", nextPage: "Próximo",
+                prevPage: "Anterior", nextPage: "Próximo",
                 pageInfo: "Página {page} de {total} · {count} itens",
                 signupNav: "Cadastrar",
                 signupModalTitle: "🎁 Cadastre-se e ganhe $450 em cupons",
@@ -1174,7 +1149,7 @@
                 chooseAgent: "購入代行を選択", agentSubtitle: "お好みの購入プラットフォームを選択してください",
                 alertGuide: "📖 購入ガイドのリンクは準備中です。",
                 alertTiktok: "📱 TikTokリンクは準備中です。",
-                topSearches: "人気の検索:", prevPage: "前へ", nextPage: "次へ",
+                prevPage: "前へ", nextPage: "次へ",
                 pageInfo: "{page} / {total} ページ · 全 {count} 件",
                 signupNav: "新規登録",
                 signupModalTitle: "🎁 登録して$450クーポンを獲得",
@@ -1198,7 +1173,7 @@
                 chooseAgent: "खरीद एजेंट चुनें", agentSubtitle: "अपना पसंदीदा खरीद प्लेटफॉर्म चुनें",
                 alertGuide: "📖 खरीद गाइड लिंक अभी सेट नहीं है।",
                 alertTiktok: "📱 TikTok लिंक अभी सेट नहीं है।",
-                topSearches: "लोकप्रिय खोज:", prevPage: "पिछला", nextPage: "अगला",
+                prevPage: "पिछला", nextPage: "अगला",
                 pageInfo: "पृष्ठ {page} / {total} · कुल {count} आइटम",
                 signupNav: "साइन अप करें",
                 signupModalTitle: "🎁 रजिस्टर करें और $450 कूपन पाएं",
@@ -1231,7 +1206,6 @@
             // 阿拉伯语 RTL
             document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
 
-            renderTopSearches();
             if (!isLoading) renderProducts();
         }
 
@@ -1243,9 +1217,9 @@
         // 2. 多博主 / 子域名自动识别配置
         // ============================================================
         const DEFAULT_BLOGGER_CONFIG = {
-            affcode: '4y5ft',
-            coupon1: 'PICKLE',
-            coupon2: 'PICKLE20',
+            affcode: 'troyfinds',
+            coupon1: 'troy15',
+            coupon2: 'Troy20',
             discount1: '$15 off',
             discount2: '20% off',
             litbuyCode: 'JINWOO',
@@ -1555,7 +1529,6 @@
         const maxPriceInput = document.getElementById('maxPrice');
         const applyPriceBtn = document.getElementById('applyPriceFilter');
         const resetPriceBtn = document.getElementById('resetPriceFilter');
-        const topSearchesContainer = document.getElementById('topSearchesContainer');
 
         let allProducts = [];
         let currentCategory = 'all';
@@ -1567,8 +1540,6 @@
         const PAGE_SIZE = 24;
         let currentPage = 1;
 
-        let searchHistory = JSON.parse(localStorage.getItem('kako_search_history') || '{}');
-
         function escapeHtml(str) {
             return String(str || '')
                 .replace(/&/g, '&amp;')
@@ -1577,30 +1548,6 @@
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
         }
-
-        function renderTopSearches() {
-            const sorted = Object.entries(searchHistory).sort((a, b) => b[1] - a[1]).slice(0, 5);
-
-            if (sorted.length === 0) {
-                topSearchesContainer.style.display = 'none';
-                return;
-            }
-
-            const tagsHTML = sorted.map(item =>
-                `<span class="search-tag" onclick="triggerSearch('${escapeHtml(item[0])}')">${escapeHtml(item[0])}</span>`
-            ).join('');
-
-            const label = translations[currentLang].topSearches || "Top Searches:";
-            topSearchesContainer.style.display = 'flex';
-            topSearchesContainer.innerHTML = `<span style="margin-right: 4px;">${label}</span> ${tagsHTML}`;
-        }
-
-        window.triggerSearch = function(keyword) {
-            searchInput.value = keyword;
-            currentKeyword = keyword;
-            currentPage = 1;
-            if (!isLoading) renderProducts();
-        };
 
         function normalizeProduct(raw) {
             const displayName = String(raw.display_name || raw.name || '').trim();
@@ -1786,13 +1733,6 @@
                 grid.innerHTML = `<div class="no-result">${translations[currentLang].noResult}</div>`;
                 paginationEl.classList.remove('show');
                 paginationEl.innerHTML = '';
-
-                if (currentKeyword.trim() !== '') {
-                    const kw = currentKeyword.trim().toLowerCase();
-                    searchHistory[kw] = (searchHistory[kw] || 0) + 1;
-                    localStorage.setItem('kako_search_history', JSON.stringify(searchHistory));
-                    renderTopSearches();
-                }
                 return;
             }
 
@@ -1868,7 +1808,6 @@
         closeSignupModalBtn.addEventListener('click', closeSignupModal);
         signupDeclineBtn.addEventListener('click', closeSignupModal);
         signupPromptBtn.addEventListener('click', function() {
-            // 新窗口打开注册后关闭提示弹窗
             setTimeout(closeSignupModal, 150);
         });
         signupPromptModal.addEventListener('click', function(e) {
@@ -1970,7 +1909,6 @@
         // ===== 启动 =====
         updateCouponDisplay();
         changeLanguage('en');
-        renderTopSearches();
         loadProducts();
         tryLoadRemoteBloggerConfig();
     </script>
