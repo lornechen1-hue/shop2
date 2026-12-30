@@ -26,24 +26,23 @@ export default {
     }
 
     const db = env.DB;
-    if (!db) return json({ error: 'DB binding missing' }, 500);
 
     try {
-      // 获取全部商品点赞数
       if (url.pathname === '/api/likes' && request.method === 'GET') {
+        if (!db) return json({ stats: {}, degraded: true });
         const { results } = await db.prepare('SELECT product_id, likes_count FROM product_stats').all();
         const stats = {};
         for (const r of results || []) stats[r.product_id] = r.likes_count;
         return json({ stats });
       }
 
-      // 点赞 / 取消点赞
       if (url.pathname === '/api/like' && request.method === 'POST') {
         const body = await request.json();
-        const productId = String(body.product_id || '').trim();
-        const token = String(body.visitor_token || '').trim();
+        const productId = String(body.product_id || '').trim().slice(0, 120);
+        const token = String(body.visitor_token || '').trim().slice(0, 120);
         const action = body.action === 'unlike' ? 'unlike' : 'like';
-        if (!productId || !token) return json({ error: 'Missing product_id or visitor_token' }, 400);
+        if (!productId || !token) return json({ error: 'Missing params' }, 400);
+        if (!db) return json({ product_id: productId, likes_count: 0, liked: action === 'like', degraded: true });
 
         if (action === 'unlike') {
           const del = await db.prepare('DELETE FROM likes WHERE product_id = ? AND visitor_token = ?')
@@ -70,32 +69,31 @@ export default {
         });
       }
 
-      // 提交求购 / 无结果搜索记录
       if (url.pathname === '/api/request' && request.method === 'POST') {
         const body = await request.json();
         const queryText = String(body.query_text || '').trim().slice(0, 500);
         const contactType = String(body.contact_type || 'email').trim().slice(0, 30);
         const contactValue = String(body.contact_value || '').trim().slice(0, 200);
         if (!queryText) return json({ error: 'Empty query' }, 400);
-
+        if (!db) return json({ ok: true, degraded: true });
         await db.prepare('INSERT INTO product_requests (query_text, contact_type, contact_value) VALUES (?, ?, ?)')
           .bind(queryText, contactType, contactValue).run();
         return json({ ok: true });
       }
 
-      // 热门趋势关键词
       if (url.pathname === '/api/trending' && request.method === 'GET') {
+        if (!db) return json({ keywords: [], degraded: true });
         const { results } = await db.prepare(
           "SELECT keyword, trend_score, source, expires_at FROM trending_signals WHERE expires_at IS NULL OR expires_at > datetime('now') ORDER BY trend_score DESC LIMIT 50"
         ).all();
         return json({ keywords: results || [] });
       }
 
-      // 管理端查看求购列表（JSON 或 CSV）
       if (url.pathname === '/api/admin/requests' && request.method === 'GET') {
         const token = url.searchParams.get('token');
         const adminToken = env.ADMIN_TOKEN || 'qcgallery-admin';
         if (token !== adminToken) return json({ error: 'Unauthorized' }, 401);
+        if (!db) return json({ requests: [] });
 
         const { results } = await db.prepare('SELECT * FROM product_requests ORDER BY id DESC LIMIT 500').all();
 
@@ -119,7 +117,7 @@ export default {
 
       return json({ error: 'Not Found' }, 404);
     } catch (e) {
-      return json({ error: String(e.message || e) }, 500);
+      return json({ error: String(e.message || e), degraded: true }, 200);
     }
   }
 };
